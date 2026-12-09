@@ -8,6 +8,8 @@ Go WebSocket service behind Insightify: headless Chrome screenshots a page as it
 
 website-scraper is a Go backend (the Go module is named `Insightify-backend`) that takes a web page URL over a WebSocket, opens it in headless Chrome, scrolls down the page taking screenshots, uploads each screenshot to Firebase Storage, and sends the public image URLs back to the client. While it works it streams status and progress messages over the same WebSocket. Callers must present a JWT issued by Kinde. The repository also holds code that is not yet wired in: an OpenAI chat-completions client, OAuth login helpers, a Postgres user model and a function that extracts the page's visible HTML.
 
+It is one of the three repositories of Insightify: the [Insightify](https://github.com/bok1c4/Insightify) web app opens this service's `/analysis/ws` WebSocket from the browser, and [Message-Queue](https://github.com/bok1c4/Message-Queue) runs scheduled jobs on the web app's PostgreSQL database.
+
 ## How it works
 
 ### Components
